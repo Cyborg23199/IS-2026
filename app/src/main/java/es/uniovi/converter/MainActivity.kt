@@ -1,17 +1,16 @@
 package es.uniovi.converter
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.EditText
-import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
-    private var euroToDollar: Double = 1.16
     private lateinit var editTextEuros: EditText
     private lateinit var editTextDollars: EditText
+    private val viewModel: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,18 +18,18 @@ class MainActivity : AppCompatActivity() {
 
         editTextEuros = findViewById(R.id.editTextEuros)
         editTextDollars = findViewById(R.id.editTextDollars)
+
+        viewModel.fetchExchangeRate()
     }
 
     fun onClickToDollars(view: View) {
-        Log.d("MainActivity", "Pulsado To Dollars")
-        Toast.makeText(this, "¡Me han pulsado!", Toast.LENGTH_SHORT).show()
-        convert(editTextEuros, editTextDollars, euroToDollar)
+        val factor = viewModel.euroToDollar
+        convert(editTextEuros, editTextDollars, factor)
     }
 
     fun onClickToEuros(view: View) {
-        Log.d("MainActivity", "Pulsado To Euros")
-        Toast.makeText(this, "¡Me han pulsado!", Toast.LENGTH_SHORT).show()
-        convert(editTextDollars, editTextEuros, 1.0 / euroToDollar)
+        val factor = 1.0 / viewModel.euroToDollar
+        convert(editTextDollars, editTextEuros, factor)
     }
 
     private fun convert(source: EditText, destination: EditText, factor: Double) {
