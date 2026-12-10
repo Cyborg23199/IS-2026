@@ -2,6 +2,7 @@ from flask import request, abort, jsonify
 from .. import db
 from . import api
 from ..models import Amigo
+from .. import models, fcm
 
 @api.route("/amigo/<int:id>")
 def get_amigo(id):
@@ -89,6 +90,9 @@ def edit_amigo(id):
     # el commit a la base de datos para que se guarden las modificaciones
     db.session.commit()
 
+    tokens = models.get_all_devices()
+    fcm.notificar_amigos(tokens, "Cambio en API amigos")
+
     # Y retornamos el JSON con los nuevos datos
     amigodict = {
         "id": amigo.id,
@@ -107,6 +111,10 @@ def delete_amigo(id):
     amigo = Amigo.query.get_or_404(id)
     db.session.delete(amigo)
     db.session.commit()
+
+    tokens = models.get_all_devices()
+    fcm.notificar_amigos(tokens, "Cambio en API amigos")
+
     return ('', 204)
 
 @api.route("/amigos", methods=["POST"])
@@ -142,6 +150,9 @@ def new_amigo():
     amigo = Amigo(name=name, lati=lati, longi=longi, device=device)
     db.session.add(amigo)
     db.session.commit()
+
+    tokens = models.get_all_devices()
+    fcm.notificar_amigos(tokens, "Cambio en API amigos")
 
     # Y retornamos el JSON con los datos del nuevo amigo
     amigodict = {

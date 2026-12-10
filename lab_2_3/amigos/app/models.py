@@ -17,3 +17,7 @@ class Amigo(db.Model):
     # mostrarse un objeto de esta clase si lo imprimes desde python
     def __repr__(self):
         return "<Amigo[{}]: {}>".format(self.id, self.name)
+
+def get_all_devices():
+    amigos = Amigo.query.filter(Amigo.device != None, Amigo.device != "").all()
+    return [amigo.device for amigo in amigos]
