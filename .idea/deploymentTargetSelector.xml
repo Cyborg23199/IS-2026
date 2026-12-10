@@ -4,7 +4,7 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-12-02T17:46:04.996815Z">
+        <DropdownSelection timestamp="2026-12-10T14:32:49.648284300Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\Bartek\.android\avd\Pixel_7.avd" />
